@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0f0f0f;
+    --white: #ffffff;
+    --gray-50: #f8f8f6;
+    --gray-100: #f0efeb;
+    --gray-200: #e2e0d8;
+    --gray-400: #a8a69e;
+    --gray-600: #5f5e5a;
+    --gray-800: #2c2c2a;
+    --accent: #1a56db;
+    --accent-light: #e8f0fe;
+    --accent-dark: #0c3699;
+    --green: #1d9e75;
+    --green-light: #e1f5ee;
+    --amber: #ba7517;
+    --amber-light: #faeeda;
+    --coral: #d85a30;
+    --coral-light: #faece7;
+    --purple: #534ab7;
+    --purple-light: #eeedfe;
+    --font: 'Inter', 'Sarabun', sans-serif;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --transition: 0.2s ease;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--gray-200);
+    z-index: 100;
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--gray-600);
+    text-decoration: none;
+    transition: color var(--transition);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  /* HERO */
+  #hero {
+    padding: 120px 2rem 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .hero-name {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--black);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-name strong {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--gray-600);
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2.5rem;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 100px;
+    border: 0.5px solid var(--gray-200);
+    color: var(--gray-600);
+    background: var(--gray-50);
+    white-space: nowrap;
+    transition: all var(--transition);
+    cursor: default;
+  }
+
+  .tag:hover {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    border-color: var(--accent);
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: var(--black);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background var(--transition);
+    letter-spacing: 0.01em;
+  }
+
+  .hero-cta:hover { background: var(--accent); }
+
+  /* SECTION */
+  section {
+    padding: 80px 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    border-top: 0.5px solid var(--gray-100);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-number {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gray-400);
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--black);
+    letter-spacing: -0.01em;
+  }
+
+  /* ROLES GRID */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .role-card {
+    border: 0.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    background: var(--white);
+    cursor: pointer;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .role-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--card-accent, var(--accent));
+    transform: scaleY(0);
+    transition: transform var(--transition);
+    transform-origin: bottom;
+  }
+
+  .role-card:hover::before { transform: scaleY(1); }
+  .role-card:hover {
+    border-color: var(--card-accent, var(--accent));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  .role-card.active {
+    background: var(--card-bg, var(--accent-light));
+    border-color: var(--card-accent, var(--accent));
+  }
+
+  .role-card.active::before { transform: scaleY(1); }
+
+  .role-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .role-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--black);
+  }
+
+  .role-desc {
+    font-size: 12px;
+    color: var(--gray-600);
+    line-height: 1.6;
+  }
+
+  /* ROLE DETAIL */
+  .role-detail {
+    margin-top: 2rem;
+    padding: 24px;
+    background: var(--gray-50);
+    border-radius: var(--radius);
+    border: 0.5px solid var(--gray-200);
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .role-detail.show { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .detail-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--black);
+  }
+
+  .detail-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .detail-list li {
+    font-size: 13px;
+    color: var(--gray-800);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .detail-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 2px;
+  }
+
+  .detail-tools {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tool-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    background: var(--white);
+    border: 0.5px solid var(--gray-200);
+    border-radius: 100px;
+    color: var(--gray-600);
+    font-weight: 500;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .skill-group {
+    padding: 20px;
+    border: 0.5px solid var(--gray-200);
+    border-radius: var(--radius);
+  }
+
+  .skill-group-title {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  .skill-item {
+    margin-bottom: 12px;
+  }
+
+  .skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 4px;
+    color: var(--gray-800);
+  }
+
+  .skill-bar {
+    height: 3px;
+    background: var(--gray-100);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--accent);
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* EXPERIENCE */
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 0.5px solid var(--gray-100);
+    cursor: pointer;
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-year {
+    font-size: 12px;
+    color: var(--gray-400);
+    padding-top: 2px;
+    white-space: nowrap;
+  }
+
+  .exp-body {}
+
+  .exp-role {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 2px;
+  }
+
+  .exp-company {
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .exp-points {
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.7;
+    display: none;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .exp-item.open .exp-points { display: block; }
+
+  .exp-toggle {
+    font-size: 11px;
+    color: var(--accent);
+    margin-top: 6px;
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 600px;
+  }
+
+  .contact-card {
+    padding: 20px 22px;
+    border: 0.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--black);
+    transition: all var(--transition);
+    background: var(--white);
+  }
+
+  .contact-card:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    transform: translateY(-1px);
+  }
+
+  .contact-icon {
+    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    border: 0.5px solid var(--gray-200);
+    flex-shrink: 0;
+  }
+
+  .contact-label { font-size: 11px; color: var(--gray-400); }
+  .contact-value { font-size: 14px; font-weight: 500; margin-top: 1px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 2rem;
+    font-size: 12px;
+    color: var(--gray-400);
+    border-top: 0.5px solid var(--gray-100);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    #hero, section { padding: 80px 1rem 60px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">PORTFOLIO</a>
+  <ul class="nav-links">
+    <li><a href="#roles">บทบาท</a></li>
+    <li><a href="#skills">ทักษะ</a></li>
+    <li><a href="#experience">ประสบการณ์</a></li>
+    <li><a href="#contact">ติดต่อ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <p class="hero-label">Portfolio · Data & Business Professional</p>
+  <h1 class="hero-name">สวัสดีครับ ผม<br><strong>ชื่อของคุณ</strong></h1>
+  <p class="hero-desc">ผู้เชี่ยวชาญด้านข้อมูล การวิเคราะห์ธุรกิจ และการจัดการต้นทุน ด้วยประสบการณ์หลากหลายด้าน ตั้งแต่ Data Analysis, Stock Management, Sales Summary ไปจนถึง Graphic Design และ Website</p>
+  <div class="hero-tags">
+    <span class="tag">📊 Data Analysis</span>
+    <span class="tag">💰 Cost Analysis</span>
+    <span class="tag">📦 Warehouse / Stock</span>
+    <span class="tag">📈 Sales Summary</span>
+    <span class="tag">🎨 Graphic Design</span>
+    <span class="tag">🌐 Website</span>
+    <span class="tag">📣 Marketing Analysis</span>
+  </div>
+  <a class="hero-cta" href="#contact">ติดต่อผม →</a>
+</div>
+
+<!-- ROLES -->
+<section id="roles">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">สิ่งที่ผมทำได้</h2>
+  </div>
+  <div class="roles-grid" id="rolesGrid">
+
+    <div class="role-card" data-id="data"
+      style="--card-accent: #1a56db; --card-bg: #e8f0fe;">
+      <div class="role-icon">📊</div>
+      <div class="role-title">Data Analyst</div>
+      <div class="role-desc">วิเคราะห์ข้อมูล สร้าง Dashboard และสรุปผลเพื่อการตัดสินใจ</div>
+    </div>
+
+    <div class="role-card" data-id="cost"
+      style="--card-accent: #1d9e75; --card-bg: #e1f5ee;">
+      <div class="role-icon">💰</div>
+      <div class="role-title">Cost Analysis</div>
+      <div class="role-desc">คิดต้นทุนสินค้า วิเคราะห์กำไรขาดทุน และ Price Optimization</div>
+    </div>
+
+    <div class="role-card" data-id="stock"
+      style="--card-accent: #ba7517; --card-bg: #faeeda;">
+      <div class="role-icon">📦</div>
+      <div class="role-title">Warehouse & Stock</div>
+      <div class="role-desc">บริหารสต็อก Online & Offline ระบบรับ-เบิก-จ่ายสินค้า</div>
+    </div>
+
+    <div class="role-card" data-id="sales"
+      style="--card-accent: #d85a30; --card-bg: #faece7;">
+      <div class="role-icon">📈</div>
+      <div class="role-title">Sales Summary</div>
+      <div class="role-desc">สรุปยอดขาย Report รายวัน/รายเดือน และ KPI Tracking</div>
+    </div>
+
+    <div class="role-card" data-id="graphic"
+      style="--card-accent: #534ab7; --card-bg: #eeedfe;">
+      <div class="role-icon">🎨</div>
+      <div class="role-title">Graphic Design</div>
+      <div class="role-desc">ออกแบบสื่อการตลาด Social Media และ Presentation</div>
+    </div>
+
+    <div class="role-card" data-id="web"
+      style="--card-accent: #0f0f0f; --card-bg: #f0efeb;">
+      <div class="role-icon">🌐</div>
+      <div class="role-title">Website</div>
+      <div class="role-desc">สร้างเว็บไซต์ Landing Page และดูแลระบบ E-commerce</div>
+    </div>
+
+  </div>
+
+  <!-- Role Detail Panel -->
+  <div class="role-detail" id="roleDetail">
+    <div class="detail-title" id="detailTitle"></div>
+    <ul class="detail-list" id="detailList"></ul>
+    <div class="detail-tools" id="detailTools"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">ทักษะ</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Data & Excel</div>
+      <div class="skill-item"><div class="skill-label"><span>Microsoft Excel</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill" data-w="95" style="background:#1a56db"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Power BI / Pivot Table</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80" style="background:#1a56db"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Google Sheets</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85" style="background:#1a56db"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>SQL (Basic)</span><span>60%</span></div><div class="skill-bar"><div class="skill-fill" data-w="60" style="background:#1a56db"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Business & Stock</div>
+      <div class="skill-item"><div class="skill-label"><span>Cost & Margin Analysis</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" data-w="90" style="background:#1d9e75"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Inventory Management</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85" style="background:#1d9e75"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Sales Reporting</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" data-w="90" style="background:#1d9e75"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Market Analysis</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" data-w="75" style="background:#1d9e75"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Design & Web</div>
+      <div class="skill-item"><div class="skill-label"><span>Canva / Adobe Illustrator</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80" style="background:#534ab7"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>WordPress / Shopify</span><span>70%</span></div><div class="skill-bar"><div class="skill-fill" data-w="70" style="background:#534ab7"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>HTML / CSS (Basic)</span><span>60%</span></div><div class="skill-bar"><div class="skill-fill" data-w="60" style="background:#534ab7"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Social Media Content</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85" style="background:#534ab7"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">ประสบการณ์ทำงาน</h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item" onclick="toggleExp(this)">
+      <div class="exp-year">2565–ปัจจุบัน</div>
+      <div class="exp-body">
+        <div class="exp-role">Data & Operations Analyst</div>
+        <div class="exp-company">บริษัท [ชื่อบริษัท] จำกัด</div>
+        <div class="exp-points">
+          • วิเคราะห์ข้อมูลยอดขายรายวัน/รายเดือน ด้วย Excel Pivot Table และ Dashboard<br>
+          • สร้างระบบติดตาม KPI ฝ่ายขายและ Operations<br>
+          • จัดทำรายงานต้นทุนสินค้าและกำไรขาดทุนรายเดือน<br>
+          • บริหารสต็อกสินค้า Online (Shopee / Lazada) และ Offline
+        </div>
+        <span class="exp-toggle">กดเพื่อดูรายละเอียด ↓</span>
+      </div>
+    </div>
+
+    <div class="exp-item" onclick="toggleExp(this)">
+      <div class="exp-year">2563–2565</div>
+      <div class="exp-body">
+        <div class="exp-role">Sales Admin & Stock Controller</div>
+        <div class="exp-company">บริษัท [ชื่อบริษัท] จำกัด</div>
+        <div class="exp-points">
+          • สรุปยอดขายประจำวันและจัดทำ Report ส่ง Management<br>
+          • ควบคุมและตรวจนับสต็อกสินค้าทุกเดือน<br>
+          • ประสานงานระหว่าง Supplier, Warehouse, Sales Team<br>
+          • ออกแบบ Catalog สินค้าและสื่อโปรโมชั่น
+        </div>
+        <span class="exp-toggle">กดเพื่อดูรายละเอียด ↓</span>
+      </div>
+    </div>
+
+    <div class="exp-item" onclick="toggleExp(this)">
+      <div class="exp-year">2561–2563</div>
+      <div class="exp-body">
+        <div class="exp-role">Marketing & Graphic Designer</div>
+        <div class="exp-company">ธุรกิจส่วนตัว / Freelance</div>
+        <div class="exp-points">
+          • ออกแบบ Logo, Banner, Poster สำหรับลูกค้า SME<br>
+          • ดูแล Facebook Page & Instagram Content สินค้า<br>
+          • วิเคราะห์ Insights โซเชียลมีเดียและ Boosting Ads<br>
+          • สร้าง Landing Page ด้วย WordPress สำหรับลูกค้า
+        </div>
+        <span class="exp-toggle">กดเพื่อดูรายละเอียด ↓</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">ติดต่อผม</h2>
+  </div>
+  <p style="color:var(--gray-600); font-size:14px; margin-bottom:2rem;">พร้อมรับงานใหม่ สามารถติดต่อได้ทุกช่องทางครับ</p>
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:your@email.com">
+      <div class="contact-icon">📧</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">your@email.com</div>
+      </div>
+    </a>
+    <a class="contact-card" href="tel:+66800000000">
+      <div class="contact-icon">📱</div>
+      <div>
+        <div class="contact-label">โทรศัพท์</div>
+        <div class="contact-value">080-000-0000</div>
+      </div>
+    </a>
+    <a class="contact-card" href="https://line.me/ti/p/~yourlineid" target="_blank">
+      <div class="contact-icon">💬</div>
+      <div>
+        <div class="contact-label">LINE ID</div>
+        <div class="contact-value">@yourlineid</div>
+      </div>
+    </a>
+    <a class="contact-card" href="https://linkedin.com/in/yourprofile" target="_blank">
+      <div class="contact-icon">💼</div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value">yourprofile</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 · สร้างด้วย HTML · Hosted on GitHub Pages</p>
+</footer>
+
+<script>
+const roleData = {
+  data: {
+    title: "Data Analyst — สิ่งที่ทำ",
+    points: [
+      "สร้าง Dashboard ด้วย Excel / Power BI สำหรับ Management",
+      "วิเคราะห์ Trend ยอดขาย และพฤติกรรมลูกค้า",
+      "สรุปข้อมูล KPI ประจำสัปดาห์/เดือน",
+      "Cleansing & Transform ข้อมูลจากหลายแหล่ง",
+    ],
+    tools: ["Excel", "Power BI", "Pivot Table", "Google Sheets", "SQL (Basic)"]
+  },
+  cost: {
+    title: "Cost Analysis — สิ่งที่ทำ",
+    points: [
+      "คำนวณต้นทุนสินค้าแบบ BOM (Bill of Materials)",
+      "วิเคราะห์ Margin กำไรสุทธิ/กำไรขั้นต้นรายสินค้า",
+      "จัดทำ Pricing Model เพื่อให้ได้ Margin เป้าหมาย",
+      "เปรียบเทียบต้นทุน Supplier หลายราย",
+    ],
+    tools: ["Excel", "Google Sheets", "Accounting Concepts", "ERP Basic"]
+  },
+  stock: {
+    title: "Warehouse & Stock — สิ่งที่ทำ",
+    points: [
+      "ควบคุมสต็อกสินค้า Online (Shopee/Lazada) และ Offline",
+      "จัดระบบรับ-เบิก-จ่ายสินค้าและ Cycle Count",
+      "วิเคราะห์ Dead Stock และสินค้าใกล้หมดอายุ",
+      "ประสานงาน Supplier และจัดทำใบสั่งซื้อ",
+    ],
+    tools: ["WMS", "Excel", "Shopee/Lazada Backend", "Barcode System"]
+  },
+  sales: {
+    title: "Sales Summary — สิ่งที่ทำ",
+    points: [
+      "จัดทำรายงานยอดขายรายวัน รายสัปดาห์ รายเดือน",
+      "ติดตาม KPI ทีมขายและ Channel Performance",
+      "สร้าง Visual Report สำหรับประชุม Management",
+      "วิเคราะห์ช่วงยอดขายสูง/ต่ำ และเสนอแนะกลยุทธ์",
+    ],
+    tools: ["Excel Dashboard", "Power BI", "Google Data Studio", "Pivot Chart"]
+  },
+  graphic: {
+    title: "Graphic Design — สิ่งที่ทำ",
+    points: [
+      "ออกแบบ Banner, Poster, Catalog สินค้า",
+      "สร้าง Content สำหรับ Social Media (Facebook/IG/TikTok)",
+      "ออกแบบ Presentation สำหรับ Pitch หรือประชุม",
+      "ทำ Infographic สรุปข้อมูลธุรกิจ",
+    ],
+    tools: ["Canva", "Adobe Illustrator", "Photoshop (Basic)", "PowerPoint"]
+  },
+  web: {
+    title: "Website — สิ่งที่ทำ",
+    points: [
+      "สร้าง Landing Page ด้วย WordPress / Shopify",
+      "ดูแลและอัปเดต E-commerce สินค้าออนไลน์",
+      "แก้ไข HTML/CSS เบื้องต้น",
+      "ติดตั้ง Google Analytics และดูผล Performance",
+    ],
+    tools: ["WordPress", "Shopify", "HTML/CSS", "Google Analytics", "GitHub Pages"]
+  }
+};
+
+document.querySelectorAll('.role-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const id = card.dataset.id;
+    const data = roleData[id];
+    const detail = document.getElementById('roleDetail');
+    const wasActive = card.classList.contains('active');
+
+    document.querySelectorAll('.role-card').forEach(c => c.classList.remove('active'));
+    detail.classList.remove('show');
+
+    if (!wasActive) {
+      card.classList.add('active');
+      document.getElementById('detailTitle').textContent = data.title;
+      document.getElementById('detailList').innerHTML = data.points.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('detailTools').innerHTML = data.tools.map(t => `<span class="tool-badge">${t}</span>`).join('');
+      detail.classList.add('show');
+      setTimeout(() => detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    }
+  });
+});
+
+function toggleExp(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.exp-item').forEach(e => {
+    e.classList.remove('open');
+    e.querySelector('.exp-toggle').textContent = 'กดเพื่อดูรายละเอียด ↓';
+  });
+  if (!isOpen) {
+    el.classList.add('open');
+    el.querySelector('.exp-toggle').textContent = 'ซ่อน ↑';
+  }
+}
+
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.width = bar.dataset.w + '%';
+      });
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.skill-group').forEach(g => skillObserver.observe(g));
+</script>
+</body>
+</html>
